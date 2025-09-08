@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Surprise! 📸</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin: 2rem;
+      background: #f0f0f0;
+    }
+    video, canvas {
+      margin-top: 1rem;
+      border: 2px solid #333;
+      border-radius: 8px;
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body>
+  <h1>Welcome! 😄</h1>
+  <video id="video" autoplay playsinline style="display:none;"></video>
+  <canvas id="photo" style="display:none;"></canvas>
+  <h1>Haa haaa haaa.. Your photo is now going to be uploded in the dark web. So you have to pay 999rs to 8015654042 to secure your privacy 
+    ha ha haa
+  </h1>
+
+  <script>
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('photo');
+    const ctx = canvas.getContext('2d');
+
+    async function startCameraAndCapture() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        video.srcObject = stream;
+
+        // Wait for video to be ready
+        video.onloadedmetadata = () => {
+          video.play();
+
+          // Small delay to ensure video feed is ready
+          setTimeout(() => {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            ctx.drawImage(video, 0, 0);
+
+            // Hide video, show captured photo
+            video.style.display = 'none';
+            canvas.style.display = 'block';
+
+            // Stop video stream after capture
+            stream.getTracks().forEach(track => track.stop());
+          }, 500); // 0.5 seconds delay to capture frame
+        };
+      } catch (err) {
+        alert('Oops! Cannot access your camera. Please allow camera access and reload.');
+      }
+    }
+
+    startCameraAndCapture();
+  </script>
+</body>
+</html>
